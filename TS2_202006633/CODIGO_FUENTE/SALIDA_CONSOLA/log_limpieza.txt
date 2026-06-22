@@ -1,0 +1,147 @@
+======================================================================
+DIMENSIONES ORIGINALES: (50, 12)
+======================================================================
+   id_sensor       fecha_hora            time stamp inspectedby maquina_id  temperatura_c  presion_psi  vibracion_mm_s  potencia_kw  \
+0        101  1/10/2025 08:23  06/15/2026  18:46:05        auto        M01           85.3         42.1             2.3         15.6   
+1        102  1/10/2025 08:45  06/15/2026  18:46:05        auto        M01           86.1         43.2             2.4         15.8   
+2        103  1/10/2025 09:12  06/15/2026  18:46:05        auto        M01          -88.5         41.5             2.3         15.7   
+3        104  1/10/2025 09:35  06/15/2026  18:46:05        auto        M01          999.0        999.9            99.9         99.9   
+4        105  1/10/2025 10:05  06/15/2026  18:46:05     inspect        M01           87.2         43.8             2.5         15.9   
+
+  estado_operativo tecnico_responsable lote_produccion  
+0        OPERATIVO          Juan Perez         LOT-001  
+1        OPERATIVO          Juan Perez         LOT-001  
+2    MANTENIMIENTO          Juan Perez         LOT-001  
+3        OPERATIVO                 NaN         LOT-001  
+4        OPERATIVO          Juan Perez         LOT-002  
+
+Tipos de dato originales:
+id_sensor                int64
+fecha_hora                 str
+time stamp                 str
+inspectedby                str
+maquina_id                 str
+temperatura_c          float64
+presion_psi            float64
+vibracion_mm_s         float64
+potencia_kw            float64
+estado_operativo           str
+tecnico_responsable        str
+lote_produccion            str
+dtype: object
+
+Valores nulos por columna (ANTES de limpiar):
+id_sensor              0
+fecha_hora             0
+time stamp             0
+inspectedby            1
+maquina_id             2
+temperatura_c          1
+presion_psi            0
+vibracion_mm_s         0
+potencia_kw            0
+estado_operativo       0
+tecnico_responsable    2
+lote_produccion        1
+dtype: int64
+
+Valores únicos de timestamp_ingesta (con minutos inválidos):
+<StringArray>
+['06/15/2026  18:46:05', '06/15/2026  18:66:05', '06/15/2026  18:76:05', '06/15/2026  18:86:05', '06/15/2026  18:96:05']
+Length: 5, dtype: str
+
+Registros con año corrupto detectados: 2
+
+Valores únicos de maquina_id ANTES de corregir: ['M01', 'M02', 'M03', 'M04', 'M04D', 'M05', 'M06', 'M07', 'M08', 'M09', 'M10', 'M11', 'M12']
+Valores únicos de maquina_id DESPUÉS de corregir: ['M01', 'M02', 'M03', 'M04', 'M05', 'M06', 'M07', 'M08', 'M09', 'M10', 'M11', 'M12']
+Máquinas críticas esperadas: 12 -> encontradas: 12
+
+Valores fuera de rango físico / códigos de error detectados y puestos en NaN:
+  temperatura_c: 6 valores
+  presion_psi: 3 valores
+  vibracion_mm_s: 5 valores
+  potencia_kw: 3 valores
+
+Valores nulos en variables numéricas DESPUÉS de imputar:
+temperatura_c     0
+presion_psi       0
+vibracion_mm_s    0
+potencia_kw       0
+dtype: int64
+
+Outliers estadísticos (IQR global, factor 1.5) capados:
+  temperatura_c: 0 valores capados (límites válidos: [39.8, 123.6])
+  presion_psi: 0 valores capados (límites válidos: [20.09, 60.19])
+  vibracion_mm_s: 1 valores capados (límites válidos: [0.2, 4.8])
+  potencia_kw: 0 valores capados (límites válidos: [3.99, 26.69])
+
+Mapeo máquina -> técnico responsable (moda):
+maquina_id
+M01        Juan Perez
+M02         Ana Gomez
+M03       Carlos Ruiz
+M04       Maria Lopez
+M05    Luis Fernandez
+M06    Sofia Martinez
+M07     Pedro Ramirez
+M08       Andrea Soto
+M09        Juan Perez
+M10       Maria Lopez
+M11       Carlos Ruiz
+M12    Luis Fernandez
+Name: tecnico_responsable, dtype: str
+
+Valores únicos de lote_produccion DESPUÉS de normalizar formato:
+['LOT-001', 'LOT-002', 'LOT-003']
+
+Duplicados semánticos encontrados (misma máquina, ventana de 5 min): 0
+Duplicados exactos de fila completa encontrados: 0
+
+======================================================================
+DIMENSIONES FINALES: (50, 11)  (originales: (50, 12) )
+======================================================================
+
+Valores nulos por columna (DESPUÉS de limpiar):
+id_sensor              0
+fecha_hora             0
+inspectedby            0
+maquina_id             0
+temperatura_c          0
+presion_psi            0
+vibracion_mm_s         0
+potencia_kw            0
+estado_operativo       0
+tecnico_responsable    0
+lote_produccion        0
+dtype: int64
+
+Tipos de dato finales:
+id_sensor                       int64
+fecha_hora             datetime64[us]
+inspectedby                  category
+maquina_id                   category
+temperatura_c                 float64
+presion_psi                   float64
+vibracion_mm_s                float64
+potencia_kw                   float64
+estado_operativo             category
+tecnico_responsable               str
+lote_produccion              category
+dtype: object
+
+Primeras filas del dataset limpio:
+   id_sensor          fecha_hora inspectedby maquina_id  temperatura_c  presion_psi  vibracion_mm_s  potencia_kw estado_operativo  \
+0        101 2025-10-01 08:23:00        auto        M01           85.3        42.10            2.30        15.60        OPERATIVO   
+1        102 2025-10-01 08:45:00        auto        M01           86.1        43.20            2.40        15.80        OPERATIVO   
+2        103 2025-10-01 09:12:00        auto        M01           86.1        41.50            2.30        15.70    MANTENIMIENTO   
+3        104 2025-10-01 09:35:00        auto        M01           86.1        42.65            2.35        15.75        OPERATIVO   
+4        105 2025-10-01 10:05:00     inspect        M01           87.2        43.80            2.50        15.90        OPERATIVO   
+
+  tecnico_responsable lote_produccion  
+0          Juan Perez         LOT-001  
+1          Juan Perez         LOT-001  
+2          Juan Perez         LOT-001  
+3          Juan Perez         LOT-001  
+4          Juan Perez         LOT-002  
+
+Dataset limpio guardado en: sensores_limpios.csv

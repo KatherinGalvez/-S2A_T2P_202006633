@@ -1,0 +1,126 @@
+======================================================================
+1. DESCRIPCIÓN GENERAL DEL DATASET
+======================================================================
+Filas: 50  |  Columnas: 11
+Rango de fechas: 2025-10-01 08:23:00  a  2025-10-02 04:55:00
+Máquinas monitoreadas: 12
+
+Tipos de dato:
+id_sensor                       int64
+fecha_hora             datetime64[us]
+inspectedby                       str
+maquina_id                        str
+temperatura_c                 float64
+presion_psi                   float64
+vibracion_mm_s                float64
+potencia_kw                   float64
+estado_operativo                  str
+tecnico_responsable               str
+lote_produccion                   str
+dtype: object
+
+======================================================================
+2. VALORES FALTANTES / NULOS / VACÍOS
+======================================================================
+Nulos por columna:
+ id_sensor              0
+fecha_hora             0
+inspectedby            0
+maquina_id             0
+temperatura_c          0
+presion_psi            0
+vibracion_mm_s         0
+potencia_kw            0
+estado_operativo       0
+tecnico_responsable    0
+lote_produccion        0
+dtype: int64
+
+Cadenas vacías por columna (texto):
+ inspectedby            0
+maquina_id             0
+estado_operativo       0
+tecnico_responsable    0
+lote_produccion        0
+dtype: int64
+
+Total de valores faltantes en el dataset limpio: 0
+
+======================================================================
+3. MEDIDAS DE TENDENCIA CENTRAL - VARIABLES NUMÉRICAS
+======================================================================
+                media  mediana  moda  desv_std   min   max     Q1     Q3
+temperatura_c   81.47    82.30  75.8     10.40  64.5  96.2  71.22  92.18
+presion_psi     39.92    40.35  37.9      5.72  29.8  48.1  35.12  45.15
+vibracion_mm_s   2.49     2.30   2.0      0.77   1.4   4.8   1.92   3.08
+potencia_kw     14.94    15.65   9.5      3.22   9.5  19.4  12.50  18.18
+
+======================================================================
+3b. FRECUENCIAS - VARIABLES CATEGÓRICAS
+======================================================================
+
+--- maquina_id ---
+maquina_id
+M01    5
+M02    5
+M03    5
+M05    5
+M04    4
+M06    4
+M07    4
+M08    4
+M10    4
+M11    4
+M09    3
+M12    3
+Name: count, dtype: int64
+
+--- estado_operativo ---
+estado_operativo
+OPERATIVO        38
+FALLADO           9
+MANTENIMIENTO     3
+Name: count, dtype: int64
+
+--- inspectedby ---
+inspectedby
+auto       45
+demand      4
+inspect     1
+Name: count, dtype: int64
+
+--- lote_produccion ---
+lote_produccion
+LOT-001    34
+LOT-002    15
+LOT-003     1
+Name: count, dtype: int64
+
+--- tecnico_responsable ---
+tecnico_responsable
+Carlos Ruiz       9
+Juan Perez        8
+Maria Lopez       8
+Luis Fernandez    8
+Ana Gomez         5
+Sofia Martinez    4
+Pedro Ramirez     4
+Andrea Soto       4
+Name: count, dtype: int64
+
+Guardado: ./01_histogramas.png
+Guardado: ./02_boxplots.png
+Guardado: ./03_vibracion_por_estado.png
+
+======================================================================
+6. MATRIZ DE CORRELACIÓN (Pearson)
+======================================================================
+                temperatura_c  presion_psi  vibracion_mm_s  potencia_kw
+temperatura_c            1.00         0.99            0.92         0.98
+presion_psi              0.99         1.00            0.91         0.98
+vibracion_mm_s           0.92         0.91            1.00         0.94
+potencia_kw              0.98         0.98            0.94         1.00
+Guardado: ./04_mapa_correlacion.png
+Guardado: ./05_estado_por_maquina.png
+
+EDA completo. Todas las figuras están en: .
